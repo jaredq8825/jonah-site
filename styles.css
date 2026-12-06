@@ -40,6 +40,11 @@ body {
   overflow-x: hidden;
 }
 
+[hidden] {
+  display: none !important;
+}
+
+
 body {
   font-family: var(--font-body);
   font-size: 1.0625rem;
@@ -330,6 +335,50 @@ code {
 }
 
 /* Growth charts + table */
+
+.growth-latest {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 1.15rem;
+  grid-template-columns: 1fr;
+}
+
+.growth-stat {
+  background: var(--paper);
+  border-radius: var(--radius);
+  padding: 0.95rem 1.05rem 1.05rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+}
+
+.growth-stat .label {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--royal);
+}
+
+.growth-stat .value {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3vw, 1.85rem);
+  font-weight: 650;
+  color: var(--navy);
+}
+
+.growth-stat .sub {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.chart-note {
+  margin: 0 0 1.15rem;
+  color: var(--muted);
+  font-weight: 600;
+}
 
 .chart-panel {
   display: grid;
@@ -684,6 +733,10 @@ tbody td {
 @media (min-width: 640px) {
   .hero-stats {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .growth-latest {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .photo-grid {

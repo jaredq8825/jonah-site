@@ -31,7 +31,7 @@ growth: [
 ]
 ```
 
-- `date` is the day you took the measurement, written as YYYY-MM-DD (year-month-day).
+- `date` is when you took the measurement, usually `YYYY-MM-DD` (year-month-day). If you only know the month, `YYYY-MM` (like `2025-12`) is fine.
 - `heightIn` is height in inches. You can use decimals, like `34.5`.
 - `weightLb` is weight in pounds. Decimals are fine too.
 - `notes` is optional. You can delete that line or leave it as `""`.

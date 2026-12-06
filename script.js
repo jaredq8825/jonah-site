@@ -151,7 +151,7 @@
   function renderGrowth() {
     var rows = Array.isArray(data.growth) ? data.growth.slice() : [];
     rows.sort(function (a, b) {
-      return String(a.date || "").localeCompare(String(b.date || ""));
+      return dateSortValue(a.date) - dateSortValue(b.date);
     });
 
     var hasData = rows.length > 0;
@@ -159,29 +159,57 @@
     setHidden("growth-content", !hasData);
     if (!hasData) return;
 
+    var latest = rows[rows.length - 1];
+    var latestWhen = formatLongDate(parseISODate(latest.date), latest.date) || "—";
+    var latestAge = formatPhotoAge(parseISODate(data.birthdate), parseISODate(latest.date));
+    var latestEl = document.getElementById("growth-latest");
+    if (latestEl) {
+      latestEl.innerHTML =
+        '<div class="growth-stat">' +
+          '<p class="label">Height</p>' +
+          '<p class="value">' + escapeHtml(formatInches(latest.heightIn)) + "</p>" +
+        "</div>" +
+        '<div class="growth-stat">' +
+          '<p class="label">Weight</p>' +
+          '<p class="value">' + escapeHtml(formatPounds(latest.weightLb)) + "</p>" +
+        "</div>" +
+        '<div class="growth-stat">' +
+          '<p class="label">As of</p>' +
+          '<p class="value">' + escapeHtml(latestWhen) + "</p>" +
+          (latestAge ? '<p class="sub">' + escapeHtml(latestAge) + "</p>" : "") +
+        "</div>";
+    }
+
+    var enoughForChart = rows.length >= 2;
+    setHidden("growth-chart-note", enoughForChart);
+    var charts = document.getElementById("growth-charts");
+    if (charts) charts.hidden = !enoughForChart;
+
     var tbody = document.querySelector("#growth-table tbody");
     tbody.innerHTML = rows.map(function (row) {
       var d = parseISODate(row.date);
       return "<tr>" +
-        "<td>" + escapeHtml(d ? formatLongDate(d) : (row.date || "—")) + "</td>" +
+        "<td>" + escapeHtml(d ? formatLongDate(d, row.date) : (row.date || "—")) + "</td>" +
         "<td>" + escapeHtml(formatInches(row.heightIn)) + "</td>" +
         "<td>" + escapeHtml(formatPounds(row.weightLb)) + "</td>" +
         "<td>" + escapeHtml(row.notes || "—") + "</td>" +
         "</tr>";
     }).join("");
 
-    drawChart(
-      document.getElementById("height-chart"),
-      rows.map(function (r) { return { date: r.date, value: r.heightIn }; }),
-      "in",
-      "#1E4E8C"
-    );
-    drawChart(
-      document.getElementById("weight-chart"),
-      rows.map(function (r) { return { date: r.date, value: r.weightLb }; }),
-      "lb",
-      "#2F7D4A"
-    );
+    if (enoughForChart) {
+      drawChart(
+        document.getElementById("height-chart"),
+        rows.map(function (r) { return { date: r.date, value: r.heightIn }; }),
+        "in",
+        "#1E4E8C"
+      );
+      drawChart(
+        document.getElementById("weight-chart"),
+        rows.map(function (r) { return { date: r.date, value: r.weightLb }; }),
+        "lb",
+        "#2F7D4A"
+      );
+    }
   }
 
   function niceTicks(min, max, count) {
@@ -265,7 +293,7 @@
     );
 
     var coords = usable.map(function (p) {
-      return { x: xPos(parseISODate(p.date).getTime()), y: yPos(p.value), label: formatLongDate(parseISODate(p.date)) };
+      return { x: xPos(parseISODate(p.date).getTime()), y: yPos(p.value), label: formatLongDate(parseISODate(p.date), p.date) };
     });
 
     if (coords.length > 1) {

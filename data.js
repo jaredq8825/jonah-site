@@ -47,8 +47,16 @@ var JONAH = {
    *     weightLb: 7.5,
    *     notes: "Birth"
    *   }
+   *
+   * A month-only date like "2025-12" is fine when the exact day is unknown.
    */
-  growth: [],
+  growth: [
+    {
+      date: "2025-12",
+      heightIn: 29,
+      weightLb: 19
+    }
+  ],
 
   /**
    * Photos
