@@ -101,26 +101,42 @@ code {
 
 .hero {
   position: relative;
-  background:
-    radial-gradient(circle at 92% 10%, #F6E3A1 0 1.7rem, rgba(246, 227, 161, 0.35) 1.7rem 2.35rem, transparent 2.4rem),
-    linear-gradient(180deg, #9EC7EA 0%, #C8DFF3 38%, #F7E7C2 76%, #F3E0A8 100%);
-  color: var(--navy);
-  padding: 2.5rem 0 0;
+  background-color: #0E1B2B;
+  background-image: url("assets/hero-backyard.jpg");
+  background-size: cover;
+  background-position: 80% 38%;
+  background-repeat: no-repeat;
+  color: #fff8ee;
+  padding: 2.75rem 0 2.85rem;
   text-align: center;
   overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 27, 43, 0.70) 0%,
+    rgba(14, 27, 43, 0.58) 45%,
+    rgba(14, 27, 43, 0.42) 75%,
+    rgba(14, 27, 43, 0.28) 100%
+  );
 }
 
 .hero-inner {
   position: relative;
   z-index: 1;
-  padding-bottom: 1.25rem;
 }
 
 .logo {
   width: 5rem;
   height: auto;
   margin: 0.35rem auto 0.9rem;
-  filter: drop-shadow(0 4px 0 rgba(20, 49, 90, 0.12));
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
 }
 
 .eyebrow {
@@ -128,8 +144,9 @@ code {
   text-transform: uppercase;
   font-size: 0.78rem;
   font-weight: 800;
-  color: var(--royal);
+  color: var(--gold-light);
   margin-bottom: 0.35rem;
+  text-shadow: 0 1px 8px rgba(14, 27, 43, 0.55);
 }
 
 .hero h1 {
@@ -137,6 +154,8 @@ code {
   font-weight: 700;
   letter-spacing: -0.02em;
   margin-bottom: 0.35rem;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 4px 18px rgba(14, 27, 43, 0.55);
 }
 
 .tagline {
@@ -144,14 +163,16 @@ code {
   font-style: italic;
   font-weight: 500;
   font-size: clamp(1.15rem, 3.2vw, 1.65rem);
-  color: #8A5A00;
+  color: var(--gold-light);
   margin-bottom: 0.25rem;
+  text-shadow: 0 1px 8px rgba(14, 27, 43, 0.55);
 }
 
 .born {
-  color: var(--muted);
+  color: rgba(255, 248, 238, 0.86);
   font-weight: 600;
   margin-bottom: 1.35rem;
+  text-shadow: 0 1px 8px rgba(14, 27, 43, 0.5);
 }
 
 .hero-stats {
@@ -163,11 +184,11 @@ code {
 }
 
 .stat-card {
-  background: rgba(255, 248, 238, 0.88);
-  border: 2px solid rgba(20, 49, 90, 0.08);
+  background: rgba(255, 248, 238, 0.94);
+  border: 2px solid rgba(255, 248, 238, 0.35);
   border-radius: 18px;
   padding: 0.95rem 1rem 1.05rem;
-  box-shadow: var(--shadow);
+  box-shadow: 0 10px 28px rgba(10, 20, 40, 0.28);
 }
 
 .stat-card.is-birthday {
@@ -195,19 +216,9 @@ code {
 .intro {
   max-width: 36rem;
   margin: 0 auto;
-  color: var(--navy);
+  color: rgba(255, 248, 238, 0.95);
   font-weight: 600;
-}
-
-.hill {
-  line-height: 0;
-  margin-top: 1.5rem;
-}
-
-.hill svg {
-  width: 100%;
-  height: 4.5rem;
-  display: block;
+  text-shadow: 0 1px 8px rgba(14, 27, 43, 0.55);
 }
 
 /* Nav */
@@ -683,8 +694,8 @@ tbody td {
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   }
 
-  .hill svg {
-    height: 5.5rem;
+  .hero {
+    background-position: center 40%;
   }
 
   .wrap {
