@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jonah Rey Quick</title>
+  <meta name="description" content="A lifelong page for Jonah Rey Quick — growth, photos, sports, and golf, made with love by Mom and Dad.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;0,9..144,700;1,9..144,500;1,9..144,650&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <img class="logo" src="assets/logo.svg" width="80" height="64" alt="A small gold crown">
+      <p class="eyebrow">The adventures of</p>
+      <h1>Jonah Rey Quick</h1>
+      <p class="tagline" id="tagline">El Rey of the backyard</p>
+      <p class="born">Born December 12, 2024</p>
+      <div class="hero-stats">
+        <div class="stat-card" id="age-card">
+          <p class="stat-label">Right now he is</p>
+          <p class="stat-value" id="age-value">—</p>
+        </div>
+        <div class="stat-card" id="countdown-card">
+          <p class="stat-label" id="countdown-label">Until the next birthday</p>
+          <p class="stat-value" id="countdown-value">—</p>
+        </div>
+      </div>
+      <p class="intro">A place for his growth, photos, sports, and (someday) golf scores — kept by his parents, Jared and Krystal.</p>
+    </div>
+    <div class="hill" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
+        <path d="M0 72 C180 20 320 100 520 56 C760 4 900 96 1140 48 C1280 20 1380 40 1440 28 V120 H0 Z" fill="#2F7D4A"/>
+        <path d="M0 88 C200 48 360 110 620 70 C880 30 1040 100 1280 64 C1360 52 1410 58 1440 54 V120 H0 Z" fill="#3A9B5C"/>
+      </svg>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Sections">
+    <div class="wrap nav-inner">
+      <a href="#growth">Growth</a>
+      <a href="#photos">Photos</a>
+      <a href="#milestones">Sports &amp; firsts</a>
+      <a href="#golf">Golf</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section id="growth" class="section">
+      <div class="wrap">
+        <p class="kicker">The measuring tape</p>
+        <h2>Growth</h2>
+        <p class="lede">Height and weight, whenever they get written down. The first measurement will start the chart.</p>
+        <div id="growth-empty" class="empty" hidden>
+          <p>No measurements yet. When you have one, add it in <code>data.js</code> and it will show up in the table and on the chart.</p>
+        </div>
+        <div id="growth-content" hidden>
+          <div class="chart-panel">
+            <div class="chart-block">
+              <h3>Height</h3>
+              <div class="chart-frame">
+                <svg id="height-chart" class="chart" viewBox="0 0 520 260" role="img" aria-label="Height over time"></svg>
+              </div>
+            </div>
+            <div class="chart-block">
+              <h3>Weight</h3>
+              <div class="chart-frame">
+                <svg id="weight-chart" class="chart" viewBox="0 0 520 260" role="img" aria-label="Weight over time"></svg>
+              </div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="growth-table">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Height</th>
+                  <th scope="col">Weight</th>
+                  <th scope="col">Notes</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="photos" class="section section-alt">
+      <div class="wrap">
+        <p class="kicker">The scrapbook</p>
+        <h2>Photos</h2>
+        <p class="lede">Pictures from along the way.</p>
+        <div id="photo-grid" class="photo-grid"></div>
+      </div>
+    </section>
+
+    <section id="milestones" class="section">
+      <div class="wrap">
+        <p class="kicker">Sports &amp; firsts</p>
+        <h2>Milestones</h2>
+        <p class="lede">First steps, first ball kicked, first tee shot — the days worth circling on a calendar.</p>
+        <div id="milestones-empty" class="empty" hidden>
+          <p>The firsts are still being written. Add a milestone in <code>data.js</code> when it happens, and it will land on this timeline.</p>
+        </div>
+        <ol id="timeline" class="timeline" hidden></ol>
+      </div>
+    </section>
+
+    <section id="golf" class="section section-green">
+      <div class="wrap">
+        <p class="kicker">The scorecard</p>
+        <h2>Golf log</h2>
+        <p class="lede">Rounds, courses, and scores, waiting for the day he tees off.</p>
+        <div id="golf-empty" class="empty empty-on-green" hidden>
+          <p class="empty-flag" aria-hidden="true">⛳</p>
+          <p>First round coming soon.</p>
+        </div>
+        <div id="golf-content" hidden>
+          <div id="golf-stats" class="golf-stats"></div>
+          <div class="table-wrap">
+            <table id="golf-table">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Course</th>
+                  <th scope="col">Holes</th>
+                  <th scope="col">Score</th>
+                  <th scope="col">Notes</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <img class="logo-small" src="assets/logo.svg" width="48" height="38" alt="">
+      <p>Made with love by Mom &amp; Dad</p>
+    </div>
+  </footer>
+
+
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-panel">
+      <button type="button" class="lightbox-close" aria-label="Close photo">&times;</button>
+      <img id="lightbox-image" alt="">
+      <p id="lightbox-caption"></p>
+    </div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
