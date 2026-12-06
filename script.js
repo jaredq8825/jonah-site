@@ -9,15 +9,26 @@
     "July", "August", "September", "October", "November", "December"
   ];
 
+  function isMonthOnlyDate(value) {
+    return typeof value === "string" && /^\d{4}-\d{2}$/.test(value);
+  }
+
   function parseISODate(value) {
     if (!value || typeof value !== "string") return null;
-    const parts = value.split("-").map(Number);
-    if (parts.length < 3 || parts.some(function (n) { return !Number.isFinite(n); })) {
+    var parts = value.split("-").map(Number);
+    if (parts.length < 2 || parts.some(function (n) { return !Number.isFinite(n); })) {
       return null;
     }
-    const date = new Date(parts[0], parts[1] - 1, parts[2]);
+    // Month-only dates ("2026-07") use the 15th for age and sorting.
+    var day = parts.length === 2 ? 15 : parts[2];
+    var date = new Date(parts[0], parts[1] - 1, day);
     if (Number.isNaN(date.getTime())) return null;
     return date;
+  }
+
+  function dateSortValue(value) {
+    var d = parseISODate(value);
+    return d ? d.getTime() : 0;
   }
 
   function startOfDay(date) {
@@ -28,7 +39,11 @@
     return n + " " + word + (n === 1 ? "" : "s");
   }
 
-  function formatLongDate(date) {
+  function formatLongDate(date, original) {
+    if (!date) return "";
+    if (original && isMonthOnlyDate(original)) {
+      return MONTHS[date.getMonth()] + " " + date.getFullYear();
+    }
     return MONTHS[date.getMonth()] + " " + date.getDate() + ", " + date.getFullYear();
   }
 
@@ -281,14 +296,11 @@
     svg.innerHTML = parts.join("");
   }
 
-  var PLACEHOLDERS = [
-    { src: "assets/photo-backyard.svg", hint: "A backyard afternoon" },
-    { src: "assets/photo-golf.svg", hint: "First time on the grass" }
-  ];
+  var PLACEHOLDERS = [];
 
   function photoDateLabel(photo) {
     var d = parseISODate(photo.date);
-    if (d) return formatLongDate(d);
+    if (d) return formatLongDate(d, photo.date);
     if (photo.date) return String(photo.date);
     return "";
   }
@@ -322,7 +334,10 @@
   function renderPhotos() {
     var grid = document.getElementById("photo-grid");
     if (!grid) return;
-    var photos = Array.isArray(data.photos) ? data.photos : [];
+    var photos = Array.isArray(data.photos) ? data.photos.slice() : [];
+    photos.sort(function (a, b) {
+      return dateSortValue(b.date) - dateSortValue(a.date);
+    });
     var html = photos.map(function (photo, index) {
       var cap = photo.caption || "Photo";
       var meta = photoMetaLabel(photo);
@@ -411,7 +426,7 @@
   function renderMilestones() {
     var items = Array.isArray(data.milestones) ? data.milestones.slice() : [];
     items.sort(function (a, b) {
-      return String(a.date || "").localeCompare(String(b.date || ""));
+      return dateSortValue(a.date) - dateSortValue(b.date);
     });
     var hasData = items.length > 0;
     setHidden("milestones-empty", hasData);
@@ -423,7 +438,7 @@
     list.innerHTML = items.map(function (item) {
       var d = parseISODate(item.date);
       return "<li>" +
-        '<p class="when">' + escapeHtml(d ? formatLongDate(d) : (item.date || "")) + "</p>" +
+        '<p class="when">' + escapeHtml(d ? formatLongDate(d, item.date) : (item.date || "")) + "</p>" +
         "<h3>" + escapeHtml(item.title || "Milestone") + "</h3>" +
         (item.detail ? '<p class="detail">' + escapeHtml(item.detail) + "</p>" : "") +
       "</li>";

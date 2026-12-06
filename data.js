@@ -13,7 +13,7 @@
  *
  * Rules of thumb:
  *  - Keep a comma between items, but do not put a comma after the last item.
- *  - Dates use the format YYYY-MM-DD, like "2026-12-12".
+ *  - Dates usually use YYYY-MM-DD, like "2026-12-12". If you only know the month, you can use YYYY-MM, like "2026-07". The page will show "July 2026" and figure the age as of the 15th of that month.
  *  - Leave a list as [] until you have a real thing to add. The page will
  *    show a friendly empty message instead of making anything up.
  *  - For a photo, first put the image file in the photos folder, then add
@@ -66,6 +66,7 @@ var JONAH = {
    *   }
    *
    * The page uses the date to show how old Jonah was in the picture.
+   * A month-only date like "2026-07" is fine when the exact day is unknown.
    * objectPosition is optional. Use it only if a cropped thumbnail cuts off
    * something important, for example "center 40%" to keep more of the top.
    */
@@ -89,6 +90,24 @@ var JONAH = {
       objectPosition: "center 35%"
     },
     {
+      src: "photos/first-haircut.jpg",
+      caption: "First haircut",
+      date: "2026-07",
+      objectPosition: "center 35%"
+    },
+    {
+      src: "photos/first-birthday-candle.jpg",
+      caption: "First birthday, candle on the plate",
+      date: "2025-12-12",
+      objectPosition: "center 75%"
+    },
+    {
+      src: "photos/first-birthday-tambourine.jpg",
+      caption: "First birthday celebration",
+      date: "2025-12-12",
+      objectPosition: "center 65%"
+    },
+    {
       src: "photos/flagstick-sunset.jpg",
       caption: "Holding the flag at sunset",
       date: "2025-08-19"
@@ -109,7 +128,16 @@ var JONAH = {
    *     detail: "Took a few wobbly steps in the living room."
    *   }
    */
-  milestones: [],
+  milestones: [
+    {
+      date: "2025-12-12",
+      title: "First birthday"
+    },
+    {
+      date: "2026-07",
+      title: "First haircut"
+    }
+  ],
 
   /**
    * Golf rounds

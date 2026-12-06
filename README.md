@@ -97,7 +97,7 @@ golf: [
 - Keep a comma between items in a list, but do not put a comma after the last item.
 - If the page looks blank or stuck after an edit, check for a missing comma, a missing quotation mark, or a curly quote (the fancy kind Word sometimes inserts). Plain straight quotes `"like this"` are the ones you want.
 - You do not need to change `index.html`, `styles.css`, or `script.js` just to add new memories.
-- Dates should always be `YYYY-MM-DD`, for example `2026-12-12`.
+- Dates are usually `YYYY-MM-DD`, for example `2026-12-12`. If you only know the month, `YYYY-MM` (like `2026-07`) is fine. The page will show "July 2026" and use the 15th of that month to figure Jonah's age.
 
 ## Previewing the page on your computer
 
